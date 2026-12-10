@@ -48,17 +48,17 @@ export const SIDEBAR_ITEMS: SidebarItem[] = [
 {
   slug: "all",
   label: "All Products",
-  image: "/images/categories/amvera-all-products.svg",
+  image: "/images/categories/amvera-all-products.webp",
 },
   {
     slug: "dry-fruits-nuts",
     label: "Dry Fruits & Nuts",
-    image: "/images/categories/amvera-dry-fruits.svg",
+    image: "/images/categories/amvera-dry-fruits.webp",
   },
   {
     slug: "figs-dates",
     label: "Figs & Dates",
-    image: "/images/categories/amvera-figs-dates.svg",
+    image: "/images/categories/amvera-figs-dates.webp",
   },
   {
     slug: "healthy-snacks",
@@ -73,7 +73,7 @@ export const SIDEBAR_ITEMS: SidebarItem[] = [
   {
     slug: "spices",
     label: "Spices",
-    image: "/images/categories/amvera-spice.svg",
+    image: "/images/categories/amvera-spice.webp",
   },
 ];
 
