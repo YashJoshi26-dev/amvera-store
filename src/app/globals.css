@@ -37,12 +37,170 @@
   );
 }
 
+/* Global Styles */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   background: #ffffff;
   color: var(--color-forest-950);
   font-family: var(--font-body);
+  margin: 0;
 }
 
-h1, h2, h3 {
+h1,
+h2,
+h3 {
   font-family: var(--font-display);
+}
+
+/* =================================
+   AMVERA MOBILE CATEGORY MARQUEE
+================================= */
+
+.category-marquee {
+  display: flex;
+  width: max-content;
+  animation: category-scroll 20s linear infinite;
+  will-change: transform;
+}
+
+/* Pause on hover */
+.group:hover .category-marquee {
+  animation-play-state: paused;
+}
+
+/* Pause while interacting */
+.category-marquee:active {
+  animation-play-state: paused;
+}
+
+/* Infinite scrolling */
+@keyframes category-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .category-marquee {
+    animation: none;
+    transform: none;
+  }
+}
+/* Category Navigation - Left to Right */
+
+.nav-marquee-wrapper {
+  width: 100%;
+  overflow: hidden;
+}
+
+.nav-marquee-reverse {
+  display: flex;
+  width: max-content;
+  max-width: none;
+  animation: nav-scroll-reverse 35s linear infinite;
+  will-change: transform;
+}
+
+.nav-marquee-wrapper:hover .nav-marquee-reverse {
+  animation-play-state: paused;
+}
+
+@keyframes nav-scroll-reverse {
+  from {
+    transform: translateX(-50%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-marquee-reverse {
+    animation: none;
+  }
+}
+
+/* =================================
+   AMVERA FULL WIDTH VIDEO SLIDER
+================================= */
+
+.shop-video-section {
+  position: relative;
+
+  /* Break out of the sidebar/main content layout */
+  left: calc(100% - 100vw);
+
+  width: 100vw;
+  max-width: 100vw;
+
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.shop-video-marquee {
+  width: 100%;
+  overflow: hidden;
+}
+
+.shop-video-track {
+  display: flex;
+  width: max-content;
+  animation: shop-video-scroll 10s linear infinite;
+  will-change: transform;
+}
+
+.shop-video-marquee:hover .shop-video-track {
+  animation-play-state: paused;
+}
+
+.shop-video-card {
+  transition:
+    transform 300ms ease,
+    box-shadow 300ms ease;
+}
+
+.shop-video-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(10, 31, 22, 0.16);
+}
+
+@keyframes shop-video-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  .shop-video-track {
+    animation-duration: 32s;
+  }
+
+  .shop-video-card:hover {
+    transform: none;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .shop-video-track {
+    animation: none;
+  }
 }

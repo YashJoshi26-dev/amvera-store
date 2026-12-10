@@ -19,7 +19,6 @@ async function loadCategory(slug: string) {
     return { title: meta.title, products };
   }
 
-  // Admin ne naya category slug banaya ho to bhi page chale (jab uske products hon)
   if (!SLUG.test(slug)) return null;
   const products = await getProducts({ category: slug });
   return products.length > 0 ? { title: titleCase(slug), products } : null;
@@ -34,7 +33,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: `${category.title} | Amvera`,
     description: `Shop ${category.title} online from Amvera. Free shipping above ₹799, PAN India delivery.`,
     alternates: { canonical: `/category/${slug}` },
-    // Khaali category pages search me nahi aane chahiye
+    
     ...(category.products.length === 0 ? { robots: { index: false } } : {}),
   };
 }

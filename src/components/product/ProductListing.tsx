@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useMemo, useState } from "react";
@@ -15,10 +16,18 @@ const SORTS: { value: SortKey; label: string }[] = [
   { value: "discount", label: "Discount" },
 ];
 
-const PRICES: { value: PriceKey; label: string; test: (p: number) => boolean }[] = [
+const PRICES: {
+  value: PriceKey;
+  label: string;
+  test: (p: number) => boolean;
+}[] = [
   { value: "all", label: "All", test: () => true },
   { value: "u500", label: "Under ₹500", test: (p) => p < 500 },
-  { value: "500-1000", label: "₹500 – ₹1000", test: (p) => p >= 500 && p <= 1000 },
+  {
+    value: "500-1000",
+    label: "₹500 – ₹1000",
+    test: (p) => p >= 500 && p <= 1000,
+  },
   { value: "o1000", label: "Above ₹1000", test: (p) => p > 1000 },
 ];
 
@@ -38,6 +47,7 @@ export default function ProductListing({
   const visible = useMemo(() => {
     const test = PRICES.find((p) => p.value === price)!.test;
     const list = products.filter((p) => test(p.price));
+
     switch (sort) {
       case "price-asc":
         return [...list].sort((a, b) => a.price - b.price);
@@ -51,28 +61,29 @@ export default function ProductListing({
   }, [products, sort, price]);
 
   return (
-    <section className="mt-8">
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <h2 className="font-display text-2xl font-semibold text-forest-950 sm:text-3xl">
+    <section className="mt-5 min-w-0 sm:mt-8">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <h2 className="font-display text-xl font-semibold leading-tight text-forest-950 sm:text-3xl">
           {title}
         </h2>
 
-        <div className="flex items-center gap-3 text-sm">
+        <div className="flex w-full items-center gap-2 sm:w-auto sm:gap-3">
           <button
             onClick={() => setShowFilter((s) => !s)}
             aria-expanded={showFilter}
-            className="flex items-center gap-2 rounded-lg border border-gold-500/50 px-3 py-2 font-display font-medium text-forest-950 hover:bg-cream-100"
+            className="flex min-h-10 shrink-0 items-center justify-center gap-2 rounded-lg border border-gold-500/50 px-3 text-xs font-medium text-forest-950 hover:bg-cream-100 sm:text-sm"
           >
-            <SlidersHorizontal size={16} /> Filter
+            <SlidersHorizontal size={16} />
+            Filter
           </button>
 
-          <label className="flex items-center gap-2">
+          <label className="flex min-w-0 flex-1 items-center gap-2 sm:flex-initial">
             <span className="hidden text-forest-700 sm:inline">Sort by:</span>
-            <span className="relative">
+            <span className="relative block min-w-0 flex-1 sm:flex-initial">
               <select
                 value={sort}
                 onChange={(e) => setSort(e.target.value as SortKey)}
-                className="appearance-none rounded-lg border border-gold-500/50 bg-cream-50 py-2 pl-3 pr-8 font-medium text-forest-950 outline-none focus:border-gold-500"
+                className="h-10 w-full appearance-none rounded-lg border border-gold-500/50 bg-cream-50 py-2 pl-3 pr-8 text-sm font-medium text-forest-950 outline-none focus:border-gold-500 sm:min-w-[150px]"
               >
                 {SORTS.map((s) => (
                   <option key={s.value} value={s.value}>
@@ -90,13 +101,13 @@ export default function ProductListing({
       </div>
 
       {showFilter && (
-        <div className="mt-4 flex flex-wrap gap-2 rounded-xl border border-gold-500/30 bg-cream-100 p-4">
+        <div className="mt-3 flex flex-wrap gap-2 rounded-xl border border-gold-500/30 bg-cream-100 p-3 sm:p-4">
           {PRICES.map((p) => (
             <button
               key={p.value}
               onClick={() => setPrice(p.value)}
               aria-pressed={price === p.value}
-              className={`rounded-full border px-4 py-1.5 text-sm transition ${
+              className={`rounded-full border px-3 py-2 text-xs transition sm:text-sm ${
                 price === p.value
                   ? "border-forest-950 bg-forest-950 text-gold-300"
                   : "border-gold-500/50 text-forest-950 hover:bg-cream-50"
@@ -113,9 +124,9 @@ export default function ProductListing({
           No products found for this filter.
         </p>
       ) : (
-        <ul className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 xl:grid-cols-4">
+        <ul className="mt-4 grid grid-cols-2 gap-3 sm:mt-6 sm:grid-cols-3 sm:gap-4 xl:grid-cols-4">
           {visible.map((p) => (
-            <li key={p.id}>
+            <li key={p.id} className="min-w-0">
               <ProductCard product={p} />
             </li>
           ))}

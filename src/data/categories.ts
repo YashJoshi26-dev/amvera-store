@@ -26,12 +26,11 @@ export const NAV_CATEGORIES: NavCategory[] = [
   { slug: "super-deals", label: "Super Deals", icon: BadgePercent },
   { slug: "dry-fruits-seeds", label: "Dry Fruits & Seeds", icon: Nut },
   { slug: "masala-spices", label: "Masala & Spices", icon: Flame },
+  { slug: "premium-dairy", label: "Premium Dairy", icon: Droplet },
   { slug: "tea-coffee", label: "Tea, Coffee & Beverages", icon: Coffee },
-  { slug: "atta-rice-dal", label: "Atta, Rice & Dal", icon: Wheat },
-  { slug: "oils-ghee", label: "Oils & Ghee", icon: Droplet },
+  { slug: "Ghee", label: "Ghee", icon: Droplet },
   { slug: "breakfast", label: "Breakfast Essentials", icon: Utensils },
   { slug: "instant-foods", label: "Instant Foods", icon: CookingPot },
-  { slug: "sauces-spreads", label: "Sauces & Spreads", icon: Salad },
 ];
 
 // ==========================================
@@ -45,15 +44,20 @@ export type SidebarItem = {
 };
 
 export const SIDEBAR_ITEMS: SidebarItem[] = [
-{
-  slug: "all",
-  label: "All Products",
-  image: "/images/categories/amvera-all-products.webp",
-},
+  {
+    slug: "all",
+    label: "All Products",
+    image: "/images/categories/amvera-all-products.webp",
+  },
   {
     slug: "dry-fruits-nuts",
     label: "Dry Fruits & Nuts",
     image: "/images/categories/amvera-dry-fruits.webp",
+  },
+  {
+    slug: "premium-dairy",
+    label: "Premium Dairy",
+    image: "/images/categories/amvera-premium-desi-cow-ghee.webp",
   },
   {
     slug: "figs-dates",
@@ -105,6 +109,21 @@ const CATEGORY_META: Record<string, CategoryMeta> = {
   "masala-spices": {
     title: "Masala & Spices",
     match: ["spices"],
+  },
+
+  "premium-dairy": {
+    title: "Premium Dairy",
+    match: ["a2-desi-cow-ghee", "desi-buffalo-ghee"],
+  },
+
+  "a2-desi-cow-ghee": {
+    title: "A2 Desi Cow Ghee",
+    match: ["a2-desi-cow-ghee"],
+  },
+
+  "desi-buffalo-ghee": {
+    title: "Desi Buffalo Ghee",
+    match: ["desi-buffalo-ghee"],
   },
 
   "tea-coffee": {
