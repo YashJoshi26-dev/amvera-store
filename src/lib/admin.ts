@@ -1,0 +1,1 @@
+export const OWNER_EMAIL = "amveranutsspicespvtltd@gmail.com";
